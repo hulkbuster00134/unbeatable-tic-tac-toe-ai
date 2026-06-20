@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe — AI vs Human</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AI Thinking Overlay -->
+  <div id="ai-loader" class="hidden" aria-live="polite">
+    <div id="ai-loader-box">
+      <div class="spinner"></div>
+      <span>AI is thinking…</span>
+    </div>
+  </div>
+
+  <div id="app">
+
+    <!-- Header -->
+    <header>
+      <h1>Tic Tac Toe</h1>
+      <p class="subtitle">Human vs Unbeatable AI</p>
+    </header>
+
+    <!-- Settings bar -->
+    <div id="settings-bar">
+
+      <div class="setting-row">
+
+        <div class="setting-group">
+          <span class="setting-label">Play as</span>
+          <div class="toggle-group" id="symbol-toggle">
+            <button class="toggle-btn active" data-symbol="X">X</button>
+            <button class="toggle-btn"        data-symbol="O">O</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">First move</span>
+          <div class="toggle-group" id="first-toggle">
+            <button class="toggle-btn active" data-first="random" title="Coin flip who starts">Random</button>
+            <button class="toggle-btn"        data-first="player" title="You always go first">Player</button>
+            <button class="toggle-btn"        data-first="ai"     title="AI always goes first">AI</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="setting-row">
+
+        <div class="setting-group">
+          <span class="setting-label">Difficulty</span>
+          <div class="toggle-group" id="diff-toggle">
+            <button class="toggle-btn" data-diff="easy"   title="Random moves — great for beginners">Easy</button>
+            <button class="toggle-btn" data-diff="medium" title="70% smart — makes occasional mistakes">Medium</button>
+            <button class="toggle-btn active" data-diff="hard" title="Minimax algorithm — never loses">Hard</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">Theme</span>
+          <div class="toggle-group" id="theme-toggle">
+            <button class="toggle-btn active" data-theme="dark"  title="Dark mode">🌙</button>
+            <button class="toggle-btn"        data-theme="light" title="Light mode">☀️</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">Sound</span>
+          <button id="sound-btn" class="icon-btn" title="Toggle sound">🔊</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Scoreboard -->
+    <div id="scoreboard">
+      <div class="score-card">
+        <div class="score-label">YOU</div>
+        <div class="score-val" id="sc-player">0</div>
+      </div>
+      <div class="score-card mid">
+        <div class="score-label">DRAWS</div>
+        <div class="score-val" id="sc-draw">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">AI</div>
+        <div class="score-val" id="sc-ai">0</div>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div id="status-wrap">
+      <div id="status">Press New Game to start</div>
+    </div>
+
+    <!-- Board -->
+    <div id="board" role="grid" aria-label="Tic Tac Toe board">
+      <div class="cell" data-i="0" role="gridcell" aria-label="Cell 1" tabindex="0"></div>
+      <div class="cell" data-i="1" role="gridcell" aria-label="Cell 2" tabindex="0"></div>
+      <div class="cell" data-i="2" role="gridcell" aria-label="Cell 3" tabindex="0"></div>
+      <div class="cell" data-i="3" role="gridcell" aria-label="Cell 4" tabindex="0"></div>
+      <div class="cell" data-i="4" role="gridcell" aria-label="Cell 5" tabindex="0"></div>
+      <div class="cell" data-i="5" role="gridcell" aria-label="Cell 6" tabindex="0"></div>
+      <div class="cell" data-i="6" role="gridcell" aria-label="Cell 7" tabindex="0"></div>
+      <div class="cell" data-i="7" role="gridcell" aria-label="Cell 8" tabindex="0"></div>
+      <div class="cell" data-i="8" role="gridcell" aria-label="Cell 9" tabindex="0"></div>
+      <svg id="win-line" viewBox="0 0 330 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line id="win-line-el" x1="0" y1="0" x2="0" y2="0" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Keyboard hint -->
+    <div id="kb-hint">Use keys <kbd>1</kbd>–<kbd>9</kbd> to place moves</div>
+
+    <!-- Controls -->
+    <div id="controls">
+      <button id="new-game-btn" class="primary">New Game</button>
+      <button id="history-btn">History</button>
+      <button id="reset-scores-btn">Reset Scores</button>
+    </div>
+
+    <!-- Stats strip -->
+    <div id="stats-strip">
+      <div class="stat"><span class="stat-label">Games</span><span class="stat-val" id="stat-played">0</span></div>
+      <div class="stat"><span class="stat-label">Win rate</span><span class="stat-val" id="stat-winrate">0%</span></div>
+      <div class="stat"><span class="stat-label">Best streak</span><span class="stat-val" id="stat-streak">0</span></div>
+      <div class="stat"><span class="stat-label">Streak</span><span class="stat-val" id="stat-cur-streak">0</span></div>
+    </div>
+
+    <!-- History panel -->
+    <div id="history-panel" class="hidden">
+      <div id="history-header">
+        <span>Game History</span>
+        <button id="close-history" aria-label="Close history">✕</button>
+      </div>
+      <div id="history-list"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
